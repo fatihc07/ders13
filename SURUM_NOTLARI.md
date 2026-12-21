@@ -2,6 +2,11 @@
 
 Bu dosya, projede yapılan her güncellemeden sonra otomatik olarak güncellenir ve GitHub Release çıktılarında kaynak olarak kullanılır.
 
+## v1.0.6 — 2026-12-21
+### Değiştirilenler
+- Responsive (mobil/tablet) görünümde açılır menünün tüm ekranı (`100vw × 100vh`) kaplaması sağlandı.
+- `release.sh` scripti `main` yerine `release/<sürüm>` (veya belirtilen özel branch) adında yeni bir branch oluşturup pushlayacak ve GitHub Release'i bu branch üzerinden yayınlayacak şekilde güncellendi.
+
 ## v1.0.5 — 2026-12-21
 ### Değiştirilenler
 - Marka adı sayfa başlığı (`<title>`), haber akışı, işbirliği banner'ı ve footer dahil tüm alanlarda **Çılgın Burger** olarak güncellendi.
