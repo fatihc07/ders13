@@ -1,0 +1,53 @@
+{
+  "source": "McDonald's Türkiye Güncel Menü Fiyatları",
+  "updatedAt": "2026-12-21",
+  "currency": "TL",
+  "featured": {
+    "classic": {
+      "name": "BIG MAC MENÜ",
+      "description": "İki kat dana köftesi, özel Big Mac sosu, marul, cheddar peyniri, turşu ve soğan ile orta boy patates & içecek.",
+      "price": 520,
+      "calories": "508 kcal",
+      "protein": "26 g",
+      "fat": "25 g",
+      "carbs": "45 g"
+    },
+    "truffle": {
+      "name": "DOUBLE CHEESEBURGER MENÜ",
+      "description": "Çift kat ızgara dana köftesi, iki dilim erimiş cheddar peyniri, turşu ve hardallı ketçap uyumu.",
+      "price": 495,
+      "calories": "450 kcal",
+      "protein": "25 g",
+      "fat": "24 g",
+      "carbs": "34 g"
+    },
+    "spicy": {
+      "name": "SPICY MCCRISPY MENÜ",
+      "description": "Çıtır baharatlı tavuk fileto, özel acı sos ve taptaze marul ile orta boy menü.",
+      "price": 450,
+      "calories": "530 kcal",
+      "protein": "24 g",
+      "fat": "26 g",
+      "carbs": "49 g"
+    },
+    "plant": {
+      "name": "KÖFTE BURGER MENÜ",
+      "description": "Klasik ızgara köfte, özel sos ve taze ekmek ile ekonomik menü seçeneği.",
+      "price": 425,
+      "calories": "390 kcal",
+      "protein": "19 g",
+      "fat": "18 g",
+      "carbs": "38 g"
+    }
+  },
+  "miniCards": {
+    "cheeseburger": { "title": "CHEESEBURGER MENÜ", "price": 430 },
+    "daba-daba": { "title": "DABA DABA MENÜ", "price": 465 },
+    "double-cheese": { "title": "DOUBLE CHEESEBURGER", "price": 495 },
+    "mcchicken": { "title": "MCCHICKEN MENÜ", "price": 435 },
+    "big-mac": { "title": "BIG MAC MENÜ", "price": 520 },
+    "mccrispy": { "title": "SPICY MCCRISPY", "price": 450 },
+    "kofte-burger": { "title": "KÖFTE BURGER MENÜ", "price": 425 },
+    "gamer-menu": { "title": "GAMER MENÜ", "price": 590 }
+  }
+}

@@ -173,21 +173,20 @@
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
           <!-- Alt Menüler -->
-          <ul class="sub-menu-list list-unstyled d-flex flex-wrap gap-3 mb-4">
-            <li><a href="#" class="sub-menu-link active">CLASSIC</a></li>
-            <li><a href="#" class="sub-menu-link">TRUFFLE</a></li>
-            <li><a href="#" class="sub-menu-link">SPICY</a></li>
-            <li><a href="#" class="sub-menu-link">PLANT-BASED</a></li>
+          <ul class="sub-menu-list list-unstyled d-flex flex-wrap gap-3 mb-4" id="burgerSubMenu">
+            <li><a href="#" class="sub-menu-link active" data-burger="classic">BIG MAC</a></li>
+            <li><a href="#" class="sub-menu-link" data-burger="truffle">DOUBLE CHEESE</a></li>
+            <li><a href="#" class="sub-menu-link" data-burger="spicy">SPICY MCCRISPY</a></li>
+            <li><a href="#" class="sub-menu-link" data-burger="plant">KÖFTE BURGER</a></li>
           </ul>
 
-          <h2 class="section-heading mb-3">LIMÓN SIGNATURE BURGER</h2>
-          <p class="body-copy mb-4">
-            180 gr dinlendirilmiş dana döş köftesi, brioche ekmek, olgunlaştırılmış cheddar,
-            ev yapımı turşu ve közlenmiş sarımsaklı aioli ile servis edilir.
+          <h2 class="section-heading mb-3" id="featuredBurgerTitle">BIG MAC MENÜ</h2>
+          <p class="body-copy mb-4" id="featuredBurgerDesc">
+            İki kat dana köftesi, özel Big Mac sosu, marul, cheddar peyniri, turşu ve soğan ile orta boy patates &amp; içecek.
           </p>
 
           <div class="d-flex align-items-center gap-4 mb-4">
-            <span class="price-tag">340 TL</span>
+            <span class="price-tag" id="featuredBurgerPrice">520 TL</span>
             <a href="#" class="ghost-order-link">
               ORDER NOW <i class="fa-solid fa-arrow-right"></i>
             </a>
@@ -210,10 +209,10 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>680 kcal</strong></td>
-                    <td>38 g</td>
-                    <td>34 g</td>
-                    <td>52 g</td>
+                    <td><strong id="calVal">508 kcal</strong></td>
+                    <td id="protVal">26 g</td>
+                    <td id="fatVal">25 g</td>
+                    <td id="carbVal">45 g</td>
                   </tr>
                 </tbody>
               </table>
@@ -627,6 +626,91 @@
           playPikaSound();
         }
       });
+    })();
+  </script>
+
+  <!-- Dinamik McDonald's Fiyat Entegrasyonu -->
+  <script>
+    (function () {
+      const FALLBACK_DATA = {
+        currency: 'TL',
+        featured: {
+          classic: {
+            name: 'BIG MAC MENÜ',
+            description: 'İki kat dana köftesi, özel Big Mac sosu, marul, cheddar peyniri, turşu ve soğan ile orta boy patates & içecek.',
+            price: 520,
+            calories: '508 kcal',
+            protein: '26 g',
+            fat: '25 g',
+            carbs: '45 g'
+          },
+          truffle: {
+            name: 'DOUBLE CHEESEBURGER MENÜ',
+            description: 'Çift kat ızgara dana köftesi, iki dilim erimiş cheddar peyniri, turşu ve hardallı ketçap uyumu.',
+            price: 495,
+            calories: '450 kcal',
+            protein: '25 g',
+            fat: '24 g',
+            carbs: '34 g'
+          },
+          spicy: {
+            name: 'SPICY MCCRISPY MENÜ',
+            description: 'Çıtır baharatlı tavuk fileto, özel acı sos ve taptaze marul ile orta boy menü.',
+            price: 450,
+            calories: '530 kcal',
+            protein: '24 g',
+            fat: '26 g',
+            carbs: '49 g'
+          },
+          plant: {
+            name: 'KÖFTE BURGER MENÜ',
+            description: 'Klasik ızgara köfte, özel sos ve taze ekmek ile ekonomik menü seçeneği.',
+            price: 425,
+            calories: '390 kcal',
+            protein: '19 g',
+            fat: '18 g',
+            carbs: '38 g'
+          }
+        }
+      };
+
+      function applyBurger(data, key) {
+        const item = data.featured && data.featured[key];
+        if (!item) return;
+        const titleEl = document.getElementById('featuredBurgerTitle');
+        const descEl = document.getElementById('featuredBurgerDesc');
+        const priceEl = document.getElementById('featuredBurgerPrice');
+        const calEl = document.getElementById('calVal');
+        const protEl = document.getElementById('protVal');
+        const fatEl = document.getElementById('fatVal');
+        const carbEl = document.getElementById('carbVal');
+
+        if (titleEl) titleEl.textContent = item.name;
+        if (descEl) descEl.textContent = item.description;
+        if (priceEl) priceEl.textContent = item.price + ' ' + (data.currency || 'TL');
+        if (calEl) calEl.textContent = item.calories;
+        if (protEl) protEl.textContent = item.protein;
+        if (fatEl) fatEl.textContent = item.fat;
+        if (carbEl) carbEl.textContent = item.carbs;
+      }
+
+      function initDynamicMenu(data) {
+        const links = document.querySelectorAll('#burgerSubMenu .sub-menu-link');
+        links.forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            links.forEach(function (l) { l.classList.remove('active'); });
+            link.classList.add('active');
+            applyBurger(data, link.getAttribute('data-burger'));
+          });
+        });
+        applyBurger(data, 'classic');
+      }
+
+      fetch('prices.json')
+        .then(function (res) { return res.ok ? res.json() : FALLBACK_DATA; })
+        .then(initDynamicMenu)
+        .catch(function () { initDynamicMenu(FALLBACK_DATA); });
     })();
   </script>
 </body>

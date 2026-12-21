@@ -2,6 +2,11 @@
 
 Bu dosya, projede yapılan her güncellemeden sonra otomatik olarak güncellenir ve GitHub Release çıktılarında kaynak olarak kullanılır.
 
+## v1.0.4 — 2026-12-21
+### Eklenenler
+- McDonald's Türkiye güncel hamburger menü fiyatları (`Big Mac`, `Double Cheeseburger`, `Spicy McCrispy`, `Köfte Burger`, `McChicken` vb.) `prices.json` dosyasına eklendi.
+- `index.html` içerisindeki ana burger bölümü ve alt menü sekmeleri `prices.json` üzerinden dinamik fiyat, açıklama ve kalori değeri güncelleyecek şekilde bağlandı.
+
 ## v1.0.3 — 2026-12-21
 ### Değiştirilenler
 - Hero carousel'in ortasındaki sarı ayırıcı çizgi (`.carousel-center-divider`) 6px kalınlığa çıkarılıp kesikli (`repeating-linear-gradient`) tasarıma dönüştürüldü.
