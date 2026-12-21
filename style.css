@@ -554,6 +554,42 @@ body {
     background-color: rgba(29, 11, 13, 0.85);
   }
 
+  .hero-navbar .navbar-brand,
+  .hero-navbar .custom-toggler {
+    position: relative;
+    z-index: 1060;
+  }
+
+  .hero-navbar .navbar-collapse {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(29, 11, 13, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1050;
+    padding: 90px 24px 40px;
+  }
+
+  .hero-navbar .navbar-collapse.show,
+  .hero-navbar .navbar-collapse.collapsing {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-navbar .navbar-nav {
+    text-align: center;
+    gap: 18px;
+  }
+
+  .hero-navbar .nav-link {
+    font-size: 24px;
+    padding: 10px 20px;
+  }
+
   .hero-slide-img {
     height: 500px;
   }
