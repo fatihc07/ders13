@@ -54,8 +54,21 @@ body {
   text-decoration: none;
 }
 
-.brand-wordmark:hover {
-  color: var(--color-lemon-zest);
+.brand-arch-svg {
+  width: 46px;
+  height: 38px;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.brand-wordmark:hover .brand-arch-svg,
+.footer-logo:hover .brand-arch-svg {
+  transform: scale(1.06);
+}
+
+.brand-arch-footer {
+  width: 68px;
+  height: 54px;
 }
 
 .hero-navbar .nav-link {

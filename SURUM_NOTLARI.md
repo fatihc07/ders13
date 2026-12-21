@@ -2,6 +2,10 @@
 
 Bu dosya, projede yapılan her güncellemeden sonra otomatik olarak güncellenir ve GitHub Release çıktılarında kaynak olarak kullanılır.
 
+## v1.0.2 — 2026-12-21
+### Değiştirilenler
+- Üst menüdeki ve footer'daki `LIMÓN` metin logosu, Lemon Zest (`#f7ea48`) renginde McDonald's tarzı çift altın kemerli özgün SVG logo ile değiştirildi.
+
 ## v1.0.1 — 2026-12-21
 ### Eklenenler
 - Pikachu logosunun üzerine gelindiğinde (`mouseenter`), tıklandığında (`click`) veya klavye ile seçildiğinde Web Audio API üzerinden "Pika!" ses efekti çalması sağlandı.
