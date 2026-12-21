@@ -498,6 +498,12 @@ body {
   width: 280px;
   max-width: 100%;
   height: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pikachu-logo-svg:hover {
+  transform: scale(1.06) rotate(-2deg);
 }
 
 /* =========================================================

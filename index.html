@@ -483,11 +483,13 @@
         <div class="col-lg-6">
           <div class="pikachu-overlap-box text-center">
             <svg
+              id="pikachuLogo"
               class="pikachu-logo-svg"
               viewBox="0 0 320 280"
               xmlns="http://www.w3.org/2000/svg"
-              role="img"
-              aria-label="Pikachu Logosu"
+              role="button"
+              tabindex="0"
+              aria-label="Pikachu Logosu — Ses için üzerine gelin veya tıklayın"
             >
               <!-- Sol Kulak -->
               <path d="M95 110 L45 20 L125 75 Z" fill="#f7ea48" stroke="#1d0b0d" stroke-width="6" stroke-linejoin="round" />
@@ -536,5 +538,64 @@
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"
   ></script>
+
+  <!-- Pikachu Ses Efekti (Web Audio API) -->
+  <script>
+    (function () {
+      const pikachu = document.getElementById('pikachuLogo');
+      if (!pikachu) return;
+
+      let audioCtx = null;
+      let lastPlayed = 0;
+
+      function playPikaSound() {
+        const nowMs = Date.now();
+        if (nowMs - lastPlayed < 450) return;
+        lastPlayed = nowMs;
+
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const t = audioCtx.currentTime;
+
+        // İlk "Pi-" hecesi
+        const osc1 = audioCtx.createOscillator();
+        const gain1 = audioCtx.createGain();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(660, t);
+        osc1.frequency.exponentialRampToValueAtTime(980, t + 0.11);
+        gain1.gain.setValueAtTime(0.001, t);
+        gain1.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+        gain1.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+        osc1.connect(gain1).connect(audioCtx.destination);
+        osc1.start(t);
+        osc1.stop(t + 0.14);
+
+        // İkinci "-ka!" hecesi
+        const osc2 = audioCtx.createOscillator();
+        const gain2 = audioCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(880, t + 0.14);
+        osc2.frequency.exponentialRampToValueAtTime(1320, t + 0.28);
+        gain2.gain.setValueAtTime(0.001, t + 0.14);
+        gain2.gain.exponentialRampToValueAtTime(0.25, t + 0.17);
+        gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+        osc2.connect(gain2).connect(audioCtx.destination);
+        osc2.start(t + 0.14);
+        osc2.stop(t + 0.33);
+      }
+
+      pikachu.addEventListener('mouseenter', playPikaSound);
+      pikachu.addEventListener('click', playPikaSound);
+      pikachu.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          playPikaSound();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
