@@ -2,6 +2,10 @@
 
 Bu dosya, projede yapılan her güncellemeden sonra otomatik olarak güncellenir ve GitHub Release çıktılarında kaynak olarak kullanılır.
 
+## v1.0.5 — 2026-12-21
+### Değiştirilenler
+- Marka adı sayfa başlığı (`<title>`), haber akışı, işbirliği banner'ı ve footer dahil tüm alanlarda **Çılgın Burger** olarak güncellendi.
+
 ## v1.0.4 — 2026-12-21
 ### Eklenenler
 - McDonald's Türkiye güncel hamburger menü fiyatları (`Big Mac`, `Double Cheeseburger`, `Spicy McCrispy`, `Köfte Burger`, `McChicken` vb.) `prices.json` dosyasına eklendi.
