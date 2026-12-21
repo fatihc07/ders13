@@ -1,0 +1,568 @@
+/* =========================================================
+   LIMÓN — DESIGN.md Tabanlı Stil Sistemi
+   ========================================================= */
+:root {
+  --color-black-olive: #1d0b0d;
+  --color-forest-ink: #103b15;
+  --color-lemon-zest: #f7ea48;
+  --color-warm-cream: #fcf9f0;
+  --color-sage-mist: #dbe2dc;
+  --color-pure-white: #ffffff;
+  --color-red-accent: #d93829;
+
+  --font-venuscom: 'DM Sans', 'Outfit', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-venuscom);
+  background-color: var(--color-black-olive);
+  color: var(--color-warm-cream);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   1. ROW: TRANSPARAN MENÜ & ORTADAN SARI ÇİZGİLİ CAROUSEL
+   ========================================================= */
+.hero-row {
+  background-color: var(--color-black-olive);
+  overflow: hidden;
+}
+
+/* Carousel üstüne gelen hafif beyaz transparan menü */
+.hero-navbar {
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 14px 0;
+}
+
+.brand-wordmark {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 1.84px;
+  color: var(--color-warm-cream);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.brand-wordmark:hover {
+  color: var(--color-lemon-zest);
+}
+
+.hero-navbar .nav-link {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-warm-cream);
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 1px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-navbar .nav-link:hover {
+  color: var(--color-lemon-zest);
+}
+
+.hero-navbar .nav-link.active-nav {
+  border-color: var(--color-pure-white);
+}
+
+.custom-toggler {
+  border: 1px solid var(--color-pure-white);
+  border-radius: 1px;
+  color: var(--color-warm-cream);
+  padding: 6px 10px;
+}
+
+/* Hero Carousel */
+.hero-carousel {
+  position: relative;
+}
+
+.hero-slide-img {
+  height: 620px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(29, 11, 13, 0.78) 0%,
+    rgba(29, 11, 13, 0.45) 50%,
+    rgba(29, 11, 13, 0.25) 100%
+  );
+  pointer-events: none;
+}
+
+/* Carousel'in ortasını ikiye bölen sarı çizgi */
+.carousel-center-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background-color: var(--color-lemon-zest);
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-caption-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-caption {
+  max-width: 520px;
+  pointer-events: auto;
+  padding-top: 40px;
+}
+
+.hero-display-title {
+  font-size: clamp(2.5rem, 5vw, 4.6875rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--color-lemon-zest);
+  margin-bottom: 20px;
+}
+
+.hero-subline {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  color: var(--color-warm-cream);
+  margin-bottom: 0;
+}
+
+.btn-lemon {
+  display: inline-block;
+  background-color: var(--color-lemon-zest);
+  color: var(--color-black-olive);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 1px;
+  border: none;
+}
+
+.btn-lemon:hover {
+  background-color: var(--color-warm-cream);
+  color: var(--color-black-olive);
+}
+
+/* Yön Okları Solda */
+.hero-controls-left {
+  position: absolute;
+  left: 24px;
+  bottom: 28px;
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+
+.hero-arrow-btn {
+  width: 44px;
+  height: 44px;
+  background-color: rgba(29, 11, 13, 0.78);
+  color: var(--color-warm-cream);
+  border: 1px solid var(--color-pure-white);
+  border-radius: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-arrow-btn:hover {
+  background-color: var(--color-lemon-zest);
+  color: var(--color-black-olive);
+  border-color: var(--color-lemon-zest);
+}
+
+/* =========================================================
+   2. ROW: WARM CREAM BÖLÜM, KALORİ TABLOSU & KÜÇÜK CAROUSEL
+   ========================================================= */
+.section-cream {
+  background-color: var(--color-warm-cream);
+  color: var(--color-forest-ink);
+}
+
+.section-dark {
+  background-color: var(--color-black-olive);
+  color: var(--color-warm-cream);
+}
+
+.sub-menu-link {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-forest-ink);
+  padding: 6px 12px;
+  border: 1px solid var(--color-sage-mist);
+  border-radius: 1px;
+}
+
+.sub-menu-link.active,
+.sub-menu-link:hover {
+  background-color: var(--color-black-olive);
+  color: var(--color-lemon-zest);
+  border-color: var(--color-black-olive);
+}
+
+.section-heading {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: 1.08px;
+  color: var(--color-forest-ink);
+}
+
+.body-copy {
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: 0.57px;
+  color: var(--color-forest-ink);
+  max-width: 640px;
+}
+
+.price-tag {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--color-black-olive);
+}
+
+.ghost-order-link {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-forest-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ghost-order-link:hover {
+  text-decoration: underline;
+}
+
+/* Kırmızı Border-Radius Verilmiş Küçük Kalori Tablosu */
+.calorie-box {
+  border: 2px solid var(--color-red-accent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background-color: #fffaf7;
+  max-width: 480px;
+}
+
+.calorie-box-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-red-accent);
+  margin-bottom: 8px;
+}
+
+.calorie-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-black-olive);
+  border-bottom-color: rgba(217, 56, 41, 0.25);
+  background: transparent;
+}
+
+.calorie-table td {
+  font-size: 14px;
+  color: var(--color-forest-ink);
+  border-bottom: none;
+  background: transparent;
+}
+
+.featured-burger-img {
+  height: 430px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Küçük Hamburger Kartları Carousel */
+.border-sage {
+  border-color: var(--color-sage-mist) !important;
+}
+
+.mini-carousel-heading {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-forest-ink);
+}
+
+.mini-ctrl-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-forest-ink);
+  background: transparent;
+  color: var(--color-forest-ink);
+  border-radius: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mini-ctrl-btn:hover {
+  background-color: var(--color-black-olive);
+  color: var(--color-lemon-zest);
+  border-color: var(--color-black-olive);
+}
+
+.mini-burger-card {
+  background-color: var(--color-pure-white);
+  border: 1px solid var(--color-sage-mist);
+  border-radius: 0;
+  height: 100%;
+}
+
+.mini-card-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-card-body {
+  padding: 12px;
+}
+
+.mini-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-black-olive);
+  margin-bottom: 4px;
+}
+
+.mini-card-desc {
+  font-size: 13px;
+  color: var(--color-forest-ink);
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   3. ROW: 9 BİRİM 3 EŞİT KART + 3 BİRİM HABER AKIŞI
+   ========================================================= */
+.food-tile {
+  height: 100%;
+}
+
+.food-tile-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.food-tile-caption {
+  padding-top: 20px;
+}
+
+.food-tile-title {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: var(--color-lemon-zest);
+  margin-bottom: 8px;
+}
+
+.food-tile-text {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--color-warm-cream);
+  margin-bottom: 0;
+}
+
+.news-feed-panel {
+  border-left: 1px solid rgba(219, 226, 220, 0.25);
+  padding-left: 20px;
+  height: 100%;
+}
+
+.news-feed-heading {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-lemon-zest);
+  margin-bottom: 18px;
+}
+
+.news-feed-item {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(219, 226, 220, 0.2);
+}
+
+.news-feed-item:last-child {
+  border-bottom: none;
+}
+
+.news-date {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-lemon-zest);
+  margin-bottom: 4px;
+}
+
+.news-text {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-warm-cream);
+}
+
+/* =========================================================
+   4. ROW: SARI YUVARLAK KÖŞELİ KUTU + TAŞAN PIKACHU LOGOSU
+   ========================================================= */
+.yellow-rounded-box {
+  background-color: var(--color-lemon-zest);
+  color: var(--color-black-olive);
+  border-radius: 24px;
+  padding: 40px 64px 40px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.collab-badge {
+  display: inline-block;
+  background-color: var(--color-black-olive);
+  color: var(--color-lemon-zest);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-radius: 1px;
+}
+
+.collab-title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-black-olive);
+  margin-bottom: 14px;
+}
+
+.collab-copy {
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--color-black-olive);
+  margin-bottom: 12px;
+}
+
+.collab-subcopy {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-forest-ink);
+}
+
+.pikachu-overlap-box {
+  position: relative;
+  z-index: 2;
+  margin-left: -72px;
+}
+
+.pikachu-logo-svg {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================================
+   5. ROW: FOOTER
+   ========================================================= */
+.site-footer {
+  background-color: var(--color-black-olive);
+  border-top: 1px solid rgba(219, 226, 220, 0.2);
+}
+
+.footer-logo {
+  font-size: 2.5rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--color-warm-cream);
+  text-decoration: none;
+}
+
+.footer-text {
+  max-width: 540px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-sage-mist);
+}
+
+/* =========================================================
+   RESPONSIVE AYARLAR
+   ========================================================= */
+@media (max-width: 991.98px) {
+  .hero-navbar {
+    background-color: rgba(29, 11, 13, 0.85);
+  }
+
+  .hero-slide-img {
+    height: 500px;
+  }
+
+  .news-feed-panel {
+    border-left: none;
+    border-top: 1px solid rgba(219, 226, 220, 0.25);
+    padding-left: 0;
+    padding-top: 24px;
+  }
+
+  .yellow-rounded-box {
+    padding: 30px;
+  }
+
+  .pikachu-overlap-box {
+    margin-left: 0;
+    margin-top: -28px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-slide-img {
+    height: 440px;
+  }
+
+  .hero-controls-left {
+    left: 14px;
+    bottom: 16px;
+  }
+
+  .featured-burger-img {
+    height: 280px;
+  }
+}

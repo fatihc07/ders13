@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIMÓN — Brasserie &amp; Burger House</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Font Awesome 6 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Google Fonts (VenusCom alternatifi: DM Sans & Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Outfit:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Özel Stil Dosyası -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       1. ROW: TRANSPARAN ÜST MENÜ + ORTADAN SARI ÇİZGİLİ CAROUSEL
+       ========================================================= -->
+  <header class="hero-row position-relative">
+    <!-- Carousel Üzerindeki Hafif Beyaz Transparan Menü -->
+    <nav class="navbar navbar-expand-lg hero-navbar position-absolute top-0 start-0 w-100 z-3">
+      <div class="container">
+        <!-- Solda Logo -->
+        <a class="navbar-brand brand-wordmark" href="#">LIMÓN</a>
+
+        <button
+          class="navbar-toggler custom-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Menüyü aç"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- En Sağa Yaslı 5 Menü Öğesi -->
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav gap-lg-3 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active-nav" href="#heroCarousel">HOME</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#burger-showcase">MENU</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#mini-carousel">BURGERS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#news-grid">NEWS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#collab-banner">CONTACT</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+      <!-- Ortayı İkiye Bölen Sarı Çizgi -->
+      <div class="carousel-center-divider" aria-hidden="true"></div>
+
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img
+            src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1600&q=80"
+            class="d-block w-100 hero-slide-img"
+            alt="Limón Signature Burger"
+          />
+          <div class="hero-overlay"></div>
+          <div class="container hero-caption-wrap">
+            <div class="hero-caption">
+              <h1 class="hero-display-title">CANDLELIGHT<br />BURGERS</h1>
+              <p class="hero-subline">
+                Odun ateşinde mühürlenmiş dana eti ve Limón özel soslarıyla akşam servisi.
+              </p>
+              <a href="#burger-showcase" class="btn-lemon mt-3">MENÜYÜ KEŞFET</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <img
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80"
+            class="d-block w-100 hero-slide-img"
+            alt="Limón Double Smash"
+          />
+          <div class="hero-overlay"></div>
+          <div class="container hero-caption-wrap">
+            <div class="hero-caption">
+              <h1 class="hero-display-title">DOUBLE<br />SMASH</h1>
+              <p class="hero-subline">
+                İncecik çıtır kenarlı iki katlı köfte, erimiş cheddar ve karamelize soğan.
+              </p>
+              <a href="#burger-showcase" class="btn-lemon mt-3">SİPARİŞ VER</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yön Okları Solda -->
+      <div class="hero-controls-left">
+        <button
+          class="hero-arrow-btn"
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide="prev"
+          aria-label="Önceki slayt"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <button
+          class="hero-arrow-btn"
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide="next"
+          aria-label="Sonraki slayt"
+        >
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. ROW: ALT MENÜLER + HAMBURGER BİLGİLERİ + SAĞDA GÖRSEL
+               + KIRMIZI BORDER-RADIUS KALORİ TABLOSU
+               + ALTTA KÜÇÜK HAMBURGER KARTLARI CAROUSEL
+       ========================================================= -->
+  <section id="burger-showcase" class="section-cream py-5">
+    <div class="container">
+      <!-- Üst Kısım: Solda Alt Menüler & Bilgiler, Sağda Burger Resmi -->
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <!-- Alt Menüler -->
+          <ul class="sub-menu-list list-unstyled d-flex flex-wrap gap-3 mb-4">
+            <li><a href="#" class="sub-menu-link active">CLASSIC</a></li>
+            <li><a href="#" class="sub-menu-link">TRUFFLE</a></li>
+            <li><a href="#" class="sub-menu-link">SPICY</a></li>
+            <li><a href="#" class="sub-menu-link">PLANT-BASED</a></li>
+          </ul>
+
+          <h2 class="section-heading mb-3">LIMÓN SIGNATURE BURGER</h2>
+          <p class="body-copy mb-4">
+            180 gr dinlendirilmiş dana döş köftesi, brioche ekmek, olgunlaştırılmış cheddar,
+            ev yapımı turşu ve közlenmiş sarımsaklı aioli ile servis edilir.
+          </p>
+
+          <div class="d-flex align-items-center gap-4 mb-4">
+            <span class="price-tag">340 TL</span>
+            <a href="#" class="ghost-order-link">
+              ORDER NOW <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Kırmızı Border-Radius Verilmiş Küçük Kalori Tablosu -->
+          <div class="calorie-box">
+            <div class="calorie-box-title">
+              <i class="fa-solid fa-fire-flame-curved me-2"></i>BESİN &amp; KALORİ DEĞERLERİ
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm mb-0 calorie-table">
+                <thead>
+                  <tr>
+                    <th>Kalori</th>
+                    <th>Protein</th>
+                    <th>Yağ</th>
+                    <th>Karbonhidrat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>680 kcal</strong></td>
+                    <td>38 g</td>
+                    <td>34 g</td>
+                    <td>52 g</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağda Hamburger Resmi -->
+        <div class="col-lg-6">
+          <div class="featured-burger-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1000&q=80"
+              alt="Limón Signature Burger"
+              class="img-fluid w-100 featured-burger-img"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Aynı Row İçinde Altta Küçük Kartlar Halinde Hamburger Menüleri Carousel -->
+      <div id="mini-carousel" class="mt-5 pt-4 border-top border-sage">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="mini-carousel-heading mb-0">HAMBURGER MENÜLERİ</h3>
+          <div class="d-flex gap-2">
+            <button
+              class="mini-ctrl-btn"
+              type="button"
+              data-bs-target="#miniMenuCarousel"
+              data-bs-slide="prev"
+              aria-label="Önceki menüler"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button
+              class="mini-ctrl-btn"
+              type="button"
+              data-bs-target="#miniMenuCarousel"
+              data-bs-slide="next"
+              aria-label="Sonraki menüler"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="miniMenuCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <!-- Slayt 1: 4 Küçük Kart -->
+            <div class="carousel-item active">
+              <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
+                <div class="col">
+                  <div class="mini-burger-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=600&q=80"
+                      alt="Classic Cheeseburger"
+                      class="mini-card-img"
+                    />
+                    <div class="mini-card-body">
+                      <h4 class="mini-card-title">CLASSIC CHEESE</h4>
+                      <p class="mini-card-desc">Cheddar, turşu &amp; patates</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="mini-burger-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80"
+                      alt="Smoky BBQ"
+                      class="mini-card-img"
+                    />
+                    <div class="mini-card-body">
+                      <h4 class="mini-card-title">SMOKY BBQ</h4>
+                      <p class="mini-card-desc">Füme et, çıtır soğan</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="mini-burger-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80"
+                      alt="Truffle Mushroom"
+                      class="mini-card-img"
+                    />
+                    <div class="mini-card-body">
+                      <h4 class="mini-card-title">TRUFFLE MUSHROOM</h4>
+                      <p class="mini-card-desc">Trüf mayo &amp; mantar</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="mini-burger-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=600&q=80"
+                      alt="Crispy Chicken"
+                      class="mini-card-img"
+                    />
+                    <div class="mini-card-body">
+                      <h4 class="mini-card-title">CRISPY CHICKEN</h4>
+                      <p class="mini-card-desc">Baharatlı tavuk &amp; coleslaw</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slayt 2: 4 Küçük Kart -->
+            <div class="carousel-item">
+              <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
+                <div class="col">
+                  <div class="mini-burger-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=600&q=80"
+                      alt="Double Smash"
+                      class="mini-card-img"
+                    />
+                    <div class="mini-card-body">
+                      <h4 class="mini-card-title">DOUBLE SMASH</h4>
+                      <p class="mini-card-desc">Çift köfte &amp; özel sos</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="mini-burger-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=600&q=80"
+                      alt="Jalapeno Fire"
+                      class="mini-card-img"
+                    />
+                    <div class="mini-card-body">
+                      <h4 class="mini-card-title">JALAPEÑO FIRE</h4>
+                      <p class="mini-card-desc">Acı biber &amp; pepper jack</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="mini-burger-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=600&q=80"
+                      alt="Green Garden"
+                      class="mini-card-img"
+                    />
+                    <div class="mini-card-body">
+                      <h4 class="mini-card-title">GREEN GARDEN</h4>
+                      <p class="mini-card-desc">Bitkisel köfte &amp; avokado</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="mini-burger-card">
+                    <img
+                      src="https://images.unsplash.com/photo-1549611016-3a70d82b5040?auto=format&fit=crop&w=600&q=80"
+                      alt="Limon Kids"
+                      class="mini-card-img"
+                    />
+                    <div class="mini-card-body">
+                      <h4 class="mini-card-title">MINI BRIOCHE</h4>
+                      <p class="mini-card-desc">Küçük boy menü &amp; içecek</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. ROW: 12'LİK BİRİMDE İLK 9 BİRİM 3 EŞİT KART
+               SAĞDAKİ SON 3 KOLONDA 3 SATIRLI HABER AKIŞI
+       ========================================================= -->
+  <section id="news-grid" class="section-dark py-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- İlk 9 Birim: 3 Eşit Kart -->
+        <div class="col-lg-9">
+          <div class="row g-4 row-cols-1 row-cols-md-3">
+            <div class="col">
+              <article class="food-tile">
+                <img
+                  src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80"
+                  alt="Taze Salata Kaseleri"
+                  class="food-tile-img"
+                />
+                <div class="food-tile-caption">
+                  <h3 class="food-tile-title">TAZE BOWL SERVİSİ</h3>
+                  <p class="food-tile-text">
+                    Mevsim yeşillikleri ve narenciye sosuyla hazırlanan hafif akşam tabakları.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="food-tile">
+                <img
+                  src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80"
+                  alt="Özel Soslu Tabaklar"
+                  class="food-tile-img"
+                />
+                <div class="food-tile-caption">
+                  <h3 class="food-tile-title">BRASSERIE TABAKLARI</h3>
+                  <p class="food-tile-text">
+                    Günlük taze malzemelerle hazırlanan şefin özel tadım seçkisi.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="food-tile">
+                <img
+                  src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
+                  alt="Odun Ateşi Lezzetler"
+                  class="food-tile-img"
+                />
+                <div class="food-tile-caption">
+                  <h3 class="food-tile-title">GECE SERVİSİ</h3>
+                  <p class="food-tile-text">
+                    Her Cuma ve Cumartesi 01.00'e kadar sıcak mutfak ve özel kokteyller.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Son 3 Kolon: 3 Satırlı Haber Akışı -->
+        <div class="col-lg-3">
+          <aside class="news-feed-panel">
+            <h3 class="news-feed-heading">HABER AKIŞI</h3>
+            <ul class="list-unstyled news-feed-list mb-0">
+              <li class="news-feed-item">
+                <span class="news-date">21 ARALIK</span>
+                <p class="news-text mb-0">
+                  Kış menümüzdeki yeni Trüflü Smash Burger tüm şubelerde satışta.
+                </p>
+              </li>
+              <li class="news-feed-item">
+                <span class="news-date">18 ARALIK</span>
+                <p class="news-text mb-0">
+                  Hafta sonu canlı akustik akşamları Limón Kadıköy'de başlıyor.
+                </p>
+              </li>
+              <li class="news-feed-item">
+                <span class="news-date">12 ARALIK</span>
+                <p class="news-text mb-0">
+                  McDonald's x Limón sürpriz koleksiyon menüsü sınırlı sayıda sizlerle.
+                </p>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. ROW: 12'LİK BİRİMİ 6-6 BÖL
+               SOLDA YUVARLAK KÖŞELİ SARI ARKAPLAN + MC DONALD'S YAZILARI
+               SAĞDA SOLA TAŞAN PIKACHU LOGOSU
+       ========================================================= -->
+  <section id="collab-banner" class="section-cream py-5 overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center g-0 collab-wrapper">
+        <!-- Sol 6 Birim: Yuvarlak Köşeli Sarı Arkaplan -->
+        <div class="col-lg-6">
+          <div class="yellow-rounded-box">
+            <span class="collab-badge">ÖZEL İŞBİRLİĞİ</span>
+            <h2 class="collab-title mt-3">McDonald's × LIMÓN</h2>
+            <p class="collab-copy">
+              McDonald's klasik lezzetleri, Limón'un mum ışığındaki brasserie dokunuşuyla
+              buluşuyor. Sınırlı süreli özel menü ve koleksiyon kutuları şimdi tüm restoranlarda.
+            </p>
+            <p class="collab-subcopy mb-0">
+              McDonald's Happy Meal sürpriz figürleri ve özel soslar bu hafta seninle!
+            </p>
+          </div>
+        </div>
+
+        <!-- Sağ 6 Birim: Bir Kısmı Soldaki Kısma Taşan Pikachu Logosu -->
+        <div class="col-lg-6">
+          <div class="pikachu-overlap-box text-center">
+            <svg
+              class="pikachu-logo-svg"
+              viewBox="0 0 320 280"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Pikachu Logosu"
+            >
+              <!-- Sol Kulak -->
+              <path d="M95 110 L45 20 L125 75 Z" fill="#f7ea48" stroke="#1d0b0d" stroke-width="6" stroke-linejoin="round" />
+              <path d="M62 50 L45 20 L84 46 Z" fill="#1d0b0d" />
+              <!-- Sağ Kulak -->
+              <path d="M225 110 L275 20 L195 75 Z" fill="#f7ea48" stroke="#1d0b0d" stroke-width="6" stroke-linejoin="round" />
+              <path d="M258 50 L275 20 L236 46 Z" fill="#1d0b0d" />
+              <!-- Kafa / Gövde -->
+              <ellipse cx="160" cy="155" rx="92" ry="84" fill="#f7ea48" stroke="#1d0b0d" stroke-width="6" />
+              <!-- Gözler -->
+              <circle cx="122" cy="142" r="14" fill="#1d0b0d" />
+              <circle cx="118" cy="137" r="4.5" fill="#ffffff" />
+              <circle cx="198" cy="142" r="14" fill="#1d0b0d" />
+              <circle cx="194" cy="137" r="4.5" fill="#ffffff" />
+              <!-- Burun -->
+              <polygon points="156,162 164,162 160,167" fill="#1d0b0d" />
+              <!-- Ağız -->
+              <path d="M138 176 Q149 188 160 176 Q171 188 182 176" fill="none" stroke="#1d0b0d" stroke-width="5" stroke-linecap="round" />
+              <!-- Kırmızı Yanaklar -->
+              <circle cx="96" cy="172" r="17" fill="#d93829" stroke="#1d0b0d" stroke-width="4" />
+              <circle cx="224" cy="172" r="17" fill="#d93829" stroke="#1d0b0d" stroke-width="4" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. ROW: FOOTER — ORTALANMIŞ LOGO VE ALTINDA 2-3 SATIRLIK YAZI
+       ========================================================= -->
+  <footer class="site-footer py-5">
+    <div class="container text-center">
+      <a href="#" class="footer-logo d-inline-block mb-3">LIMÓN</a>
+      <p class="footer-text mx-auto mb-0">
+        Limón Brasserie &amp; Burger House — Mum ışığında, odun ateşinde hazırlanan özgün lezzetler.<br />
+        Her gün 12:00 – 01:00 arası hizmetinizdeyiz.<br />
+        © 2026 Limón. Tüm hakları saklıdır.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+</body>
+</html>
