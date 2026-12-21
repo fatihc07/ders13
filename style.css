@@ -121,14 +121,18 @@ body {
   pointer-events: none;
 }
 
-/* Carousel'in ortasını ikiye bölen sarı çizgi */
+/* Carousel'in ortasını ikiye bölen kalın ve kesikli sarı çizgi */
 .carousel-center-divider {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 3px;
-  background-color: var(--color-lemon-zest);
+  width: 6px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-lemon-zest) 0 18px,
+    transparent 18px 30px
+  );
   transform: translateX(-50%);
   z-index: 2;
   pointer-events: none;
